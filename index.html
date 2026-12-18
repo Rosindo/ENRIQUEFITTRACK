@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0d0b">
+  <meta name="description" content="FIT TRACK: entrenamiento, nutrición y progreso en una sola aplicación.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>FIT TRACK</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FIT TRACK inicio"><span class="brand-mark">FT</span><span>FIT <b>TRACK</b><small>YOUR FITNESS JOURNEY</small></span></a>
+      <div class="top-actions"><span id="sync-state" class="sync-pill">● Sin sincronizar</span><button id="account-btn" class="avatar" aria-label="Cuenta">FT</button></div>
+    </header>
+
+    <main>
+      <section id="auth-view" class="auth-wrap hidden">
+        <div class="auth-card">
+          <div class="brand-mark big">FT</div>
+          <p class="eyebrow">TU ESPACIO FITNESS</p>
+          <h1>Empieza a construir<br>tu mejor versión.</h1>
+          <p class="muted">Crea una cuenta para guardar y sincronizar tus entrenamientos, comidas y progreso.</p>
+          <div class="field"><label for="auth-email">Correo electrónico</label><input id="auth-email" type="email" autocomplete="email" placeholder="tu@email.com"></div>
+          <div class="field"><label for="auth-password">Contraseña</label><input id="auth-password" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres"></div>
+          <div class="auth-buttons"><button id="login-btn" class="btn primary">Iniciar sesión</button><button id="signup-btn" class="btn secondary">Crear cuenta</button></div>
+          <p id="auth-message" class="hint" role="status">Configura Supabase para activar las cuentas y la sincronización.</p>
+        </div>
+      </section>
+
+      <section id="app-view" class="hidden">
+        <div class="welcome-row"><div><p class="eyebrow" id="today-label">TU RESUMEN</p><h1 id="greeting">Hoy cuenta.</h1><p class="muted">Pequeños pasos. Grandes resultados.</p></div><div class="streak">✦ <span>CONSTANCIA</span></div></div>
+
+        <section id="page-home" class="page active">
+          <div class="section-head"><div><p class="eyebrow">RESUMEN DIARIO</p><h2>Tu día en FIT TRACK</h2></div><span class="date-chip" id="date-chip"></span></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>CALORÍAS</span><span>◉</span></div><strong id="home-calories">0 <small>kcal</small></strong><div class="progress"><i id="calorie-bar"></i></div><p><span id="calorie-left">2200</span> kcal restantes</p></article>
+            <article class="metric-card"><div class="metric-top"><span>PROTEÍNAS</span><span>⬡</span></div><strong id="home-protein">0 <small>g</small></strong><div class="progress"><i id="protein-bar"></i></div><p>Objetivo: <span id="protein-goal">160</span> g</p></article>
+            <article class="metric-card"><div class="metric-top"><span>PESO ACTUAL</span><span>↗</span></div><strong id="home-weight">— <small>kg</small></strong><p class="positive">Último registro</p></article>
+            <article class="metric-card"><div class="metric-top"><span>CINTURA</span><span>⌁</span></div><strong id="home-waist">— <small>cm</small></strong><p class="positive">Último registro</p></article>
+          </div>
+          <article class="panel workout-highlight"><div><p class="eyebrow">SIGUIENTE SESIÓN</p><h3 id="next-workout">Pecho y tríceps</h3><p class="muted">Rutina de 4 días · Registra cada serie</p><button class="btn primary small" data-go="training">Abrir entrenamiento ↗</button></div><div class="dumbbell-art">✣</div></article>
+          <div class="section-head compact"><div><p class="eyebrow">OBJETIVOS DE HOY</p><h2>Tu alimentación</h2></div><button class="text-btn" data-go="nutrition">Ver plan →</button></div>
+          <div id="home-meals" class="meal-check-list"></div>
+        </section>
+
+        <section id="page-training" class="page">
+          <div class="section-head"><div><p class="eyebrow">FUERZA Y PROGRESIÓN</p><h2>Entrenamiento</h2></div><span class="tag">4 DÍAS</span></div>
+          <div id="routine-tabs" class="routine-tabs"></div>
+          <div class="panel">
+            <div class="panel-title"><div><p class="eyebrow">RUTINA SELECCIONADA</p><h3 id="routine-name">Pecho y tríceps</h3></div><span class="tag">3 SERIES</span></div>
+            <div id="exercise-list" class="exercise-list"></div>
+          </div>
+          <div class="panel">
+            <p class="eyebrow">REGISTRO DE SERIES</p><h3 id="selected-exercise">Selecciona un ejercicio</h3>
+            <div class="set-header"><span>SERIE</span><span>PESO (KG)</span><span>REPS</span></div>
+            <div id="set-rows"></div>
+            <button id="save-exercise" class="btn primary full">Guardar ejercicio</button>
+          </div>
+          <div class="panel"><div class="panel-title"><h3>Historial reciente</h3><span class="tag">PERSONAL</span></div><div id="training-history" class="history-list"></div></div>
+        </section>
+
+        <section id="page-nutrition" class="page">
+          <div class="section-head"><div><p class="eyebrow">PLANIFICACIÓN SEMANAL</p><h2>Alimentación</h2></div><span class="tag">5 COMIDAS / DÍA</span></div>
+          <div id="weekday-tabs" class="weekday-tabs"></div>
+          <div class="macro-grid"><div><strong id="day-kcal">0</strong><span>KCAL</span></div><div><strong id="day-protein">0g</strong><span>PROTEÍNAS</span></div><div><strong id="day-carbs">0g</strong><span>HIDRATOS</span></div><div><strong id="day-fat">0g</strong><span>GRASAS</span></div></div>
+          <div id="meal-list" class="meal-list"></div>
+          <button id="add-meal" class="btn secondary full">＋ Añadir comida</button>
+        </section>
+
+        <section id="page-shopping" class="page">
+          <div class="section-head"><div><p class="eyebrow">PLANIFICA Y ORGANIZA</p><h2>Lista de la compra</h2></div><span class="tag" id="shopping-count">0 / 0</span></div>
+          <div class="shopping-progress"><div class="progress"><i id="shopping-bar"></i></div><span id="shopping-caption">Todo por comprar</span></div>
+          <form id="add-product-form" class="add-product"><input id="product-name" required placeholder="Añadir producto…"><input id="product-qty" placeholder="Cantidad" aria-label="Cantidad"><select id="product-category" aria-label="Categoría"><option>Proteínas</option><option>Frutas y verduras</option><option>Cereales</option><option>Lácteos</option><option>Otros</option></select><button class="btn primary" type="submit">＋</button></form>
+          <div id="shopping-list" class="shopping-list"></div>
+        </section>
+
+        <section id="page-progress" class="page">
+          <div class="section-head"><div><p class="eyebrow">DATOS REALES, CAMBIOS REALES</p><h2>Tu progreso</h2></div><span class="tag">HISTORIAL</span></div>
+          <div class="panel"><p class="eyebrow">PESO CORPORAL</p><div class="chart-heading"><strong id="progress-weight">— kg</strong><span class="muted">Evolución</span></div><canvas id="weight-chart" height="180"></canvas></div>
+          <div class="panel"><p class="eyebrow">MEDIDA DE CINTURA</p><div class="chart-heading"><strong id="progress-waist">— cm</strong><span class="muted">Evolución</span></div><canvas id="waist-chart" height="180"></canvas></div>
+          <form id="progress-form" class="panel">
+            <p class="eyebrow">NUEVA MEDICIÓN</p><h3>Registra tus medidas</h3>
+            <div class="form-row"><div class="field"><label for="weight-input">Peso (kg)</label><input id="weight-input" type="number" step="0.1" min="1" required placeholder="78.5"></div><div class="field"><label for="waist-input">Cintura (cm)</label><input id="waist-input" type="number" step="0.1" min="1" required placeholder="84"></div></div>
+            <button class="btn primary full">Guardar medición</button>
+          </form>
+          <div class="panel"><h3>Últimos registros</h3><div id="measurement-history" class="history-list"></div></div>
+        </section>
+      </section>
+    </main>
+
+    <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Navegación principal">
+      <button class="nav-item active" data-page="home"><span>⌂</span>Inicio</button>
+      <button class="nav-item" data-page="training"><span>✣</span>Gym</button>
+      <button class="nav-item" data-page="nutrition"><span>◉</span>Dieta</button>
+      <button class="nav-item" data-page="shopping"><span>▤</span>Compra</button>
+      <button class="nav-item" data-page="progress"><span>↗</span>Progreso</button>
+    </nav>
+  </div>
+
+  <dialog id="account-dialog" class="modal"><form method="dialog" class="modal-inner"><button class="close-btn" aria-label="Cerrar">×</button><p class="eyebrow">TU CUENTA</p><h2 id="account-email">Cuenta FIT TRACK</h2><p class="muted">Tus datos se sincronizan con tu cuenta cuando hay conexión.</p><button id="sync-now" type="button" class="btn secondary full">Sincronizar ahora</button><button id="logout-btn" type="button" class="btn danger full">Cerrar sesión</button></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
